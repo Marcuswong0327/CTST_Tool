@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "Talent Search Tool 2.3",
+    "version": "2.3",
+    "description": "SEEK Auto-Messenger, Resume & Candidates' Info Extraction tools for candidate talent search",
+    "icons": {
+        "16": "./images/CTST_icon_16.png",
+        "48": "./images/CTST_icon_48.png",
+        "128": "./images/CTST_icon_128.png"
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "*://au.employer.seek.com/talentsearch/search/*",
+        "*://au.employer.seek.com/talentsearch/pooling/pool/*",
+        "https://api.apollo.io/*",
+        "https://api.contactout.com/*",
+        "https://api.lusha.com/*",
+        "https://resume-extraction-version-2.streamlit.app/*"
+    ],
+    "action": {
+        "default_popup": "index.html"
+    },
+    "background": {
+        "service_worker": "backend/background.js",
+        "type": "module"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+}
